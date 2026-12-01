@@ -1,112 +1,122 @@
-# TryHackMe — Digital Footprint
+# TryHackMe: Digital Footprint
 
 > **Room:** [Digital Footprint](https://tryhackme.com/room/osintchallengeiv)  
 > **Category:** OSINT  
 > **Difficulty:** Easy  
-> **Status:** Completed write-up  
+> **Status:** Completed  
 > **Focus:** Image metadata, web archives, landmark research, and document metadata.
 
 ## Overview
 
-This room follows a fictional company, ACME Jet Solutions, through four OSINT tasks. The investigation demonstrates how small traces in public data can be combined to establish a timeline and verify claims.
+I completed the Digital Footprint room to practise using public information to investigate a company's online history and verify clues from different sources.
 
-The notes below document the investigation techniques and the challenge answers. The residential-photo task is intentionally limited to the city-level result; this write-up does not reproduce residential coordinates or identify a private individual from document metadata.
+The room follows the fictional company ACME Jet Solutions through four OSINT tasks. In this write-up, I have documented my findings, the approach I used to reach them, and the main lessons I took from the investigation.
 
-## Task 1 — The Leaked Photo
+For the residential-photo task, I have recorded only the city-level answer. I have not included precise residential coordinates or attempted to identify a private individual from document metadata.
+
+## Task 1: The Leaked Photo
 
 **Question:** In which city was the photo taken?
 
-### Methodology
+### My approach
 
-1. Download the task image from the room.
-2. Inspect the image metadata for embedded EXIF information.
-3. Check whether GPS fields are present. EXIF GPS coordinates may omit directional context, so do not assume a hemisphere from the numeric values alone.
-4. Compare the available geographic clues with visible context in the image.
-5. Record only the city needed by the challenge, not the precise residential location.
+1. I downloaded the image provided in the room.
+2. I examined the image for available metadata, including EXIF information.
+3. I checked the geographic clues and considered the limitations of image metadata. GPS values need to be interpreted carefully because coordinate values alone may not provide all the directional context.
+4. I compared the available clues with the visible context in the photograph.
+5. I kept my finding to the city requested by the challenge rather than documenting the precise residential location.
 
 ### Answer
 
 `THM{Johannesburg}`
 
-**Takeaway:** Metadata can expose more information than the visible contents of an image. Before publishing images, review metadata and remove location data when it is not needed.
+### What I learned
 
-## Task 2 — Archived Company Website
+I was reminded that an image can reveal more than what is visible in the photograph. Metadata may contain information that the person who uploaded the image did not intend to share. I should review and remove unnecessary location metadata before publishing images.
+
+## Task 2: Archived Company Website
 
 **Question:** When was the website first published on the internet?
 
-Target: `warc-acme.com/jef/`
+**Target:** `warc-acme.com/jef/`
 
-### Methodology
+### My approach
 
-1. Search the Internet Archive for the target domain and path.
-2. If the Wayback Machine does not show a useful result, search the Internet Archive's item catalogue for the archived WARC record.
-3. Open the item metadata and locate `Firstfiledate`.
-4. Convert the timestamp using the required format: `YYYYMMDDHHMMSS`.
+1. I looked for historical records of the target domain and path in the Internet Archive.
+2. I used the archived WARC record as an additional source of historical information.
+3. I checked the item metadata and located the `Firstfiledate` field.
+4. I used the timestamp in the format requested by the room: `YYYYMMDDHHMMSS`.
 
-The archive record for this challenge reports `20160210224602` as the first-file timestamp.
+The archive record provided the timestamp `20160210224602`.
 
 ### Answer
 
 `THM{20160210224602}`
 
-**Takeaway:** A domain's current appearance or a company's present-day claims do not establish when its web presence began. Archived captures provide historical evidence, but the timestamp should be described accurately as an archive record/capture date rather than automatically treated as legal proof of company incorporation.
+### What I learned
 
-## Task 3 — Mysterious Landmark
+I learned to look beyond a website's current content when checking claims about its history. Archived records can provide useful historical evidence. I also need to distinguish an archive timestamp from a company's legal incorporation or founding date. Those are not automatically the same thing.
+
+## Task 3: Mysterious Landmark
 
 **Question:** What is the name of the building beside the landmark?
 
-### Methodology
+### My approach
 
-1. Identify the prominent monument in the task image using visual search and geographic context.
-2. The monument is the **Spire of Dublin**.
-3. Inspect the buildings immediately to its right in the image and verify the historical clue against reliable sources.
-4. The building associated with Ireland's struggle for independence is the **General Post Office (GPO)**.
-5. Use the English name requested by the room.
+1. I examined the image and used its visual and geographic clues to identify the landmark.
+2. I identified the monument as the **Spire of Dublin**.
+3. I focused on the building to the right of the monument and checked the historical clue provided in the task.
+4. I identified the building as the **General Post Office (GPO)**.
+5. I used its English name, as requested by the challenge.
 
 ### Answer
 
 `THM{General Post Office}`
 
-**Takeaway:** Reverse-image search is a starting point, not proof. Confirm visual matches with maps, street-level context, and reliable historical references.
+### What I learned
 
-## Task 4 — Internal Documents
+I learned not to treat a reverse-image search result as final proof. I should compare visual clues with maps, surrounding buildings, and reliable historical sources before settling on an identification.
+
+## Task 4: Internal Documents
 
 **Question:** What is the final flag?
 
-### Methodology
+### My approach
 
-1. Download the document supplied by the room.
-2. Inspect its document properties and custom metadata fields.
-3. Treat any personal or account identifiers found in metadata as sensitive. Do not publish or attempt to identify the private person behind an identifier.
-4. For this lab, use only the challenge's intended flag as the completion evidence.
+1. I downloaded the document provided by the room.
+2. I examined the document properties and metadata relevant to the challenge.
+3. I treated personal and account identifiers as sensitive information and did not use them to identify a private individual.
+4. I recorded the challenge flag as the result of this task.
 
 ### Answer
 
 `THM{Y0u_f0und_7h3_fin4l_fl4g!}`
 
-**Takeaway:** Office documents can retain author names, usernames, timestamps, and custom properties. Review document metadata before sharing files publicly. In real investigations, avoid turning incidental identifiers into attempts to expose private individuals.
+### What I learned
+
+I learned that office documents can retain metadata such as author names, usernames, timestamps, and custom properties. I should check document metadata before sharing files. I also need to handle incidental personal identifiers carefully, even when I encounter them during an investigation.
 
 ## Final Answers
 
 | Task | Flag |
 |---|---|
-| 1 — The Leaked Photo | `THM{Johannesburg}` |
-| 2 — Archived Company Website | `THM{20160210224602}` |
-| 3 — Mysterious Landmark | `THM{General Post Office}` |
-| 4 — Internal Documents | `THM{Y0u_f0und_7h3_fin4l_fl4g!}` |
+| 1: The Leaked Photo | `THM{Johannesburg}` |
+| 2: Archived Company Website | `THM{20160210224602}` |
+| 3: Mysterious Landmark | `THM{General Post Office}` |
+| 4: Internal Documents | `THM{Y0u_f0und_7h3_fin4l_fl4g!}` |
 
 ## Tools and References
 
-- [TryHackMe — Digital Footprint](https://tryhackme.com/room/osintchallengeiv)
-- [Internet Archive — challenge WARC record](https://archive.org/details/warc-acme.com-jef)
+- [TryHackMe: Digital Footprint](https://tryhackme.com/room/osintchallengeiv)
+- [Internet Archive: challenge WARC record](https://archive.org/details/warc-acme.com-jef)
 - [ExifTool documentation](https://exiftool.org/)
 - [Internet Archive Help](https://help.archive.org/)
 
-## Lessons Learned
+## Lessons I Took Away
 
-- Check image metadata, but validate coordinates and context before drawing conclusions.
-- Search the Internet Archive catalogue when a direct Wayback lookup is inconclusive.
-- Distinguish an archive capture timestamp from a company's legal founding date.
-- Verify landmark identification with more than one source.
-- Treat document metadata and account identifiers as potentially sensitive.
-- Keep OSINT work within the scope of an authorized lab and report only the information needed to support the finding.
+- I should inspect image metadata and validate geographic clues before drawing conclusions.
+- I can use the Internet Archive catalogue when a direct Wayback Machine lookup does not provide enough information.
+- I need to distinguish an archive capture timestamp from a company's legal founding date.
+- I should verify landmark identifications using more than one reliable source.
+- I should treat document metadata and account identifiers as potentially sensitive.
+- I should keep OSINT investigations within the scope of an authorized lab and document only the information needed to support my findings.
